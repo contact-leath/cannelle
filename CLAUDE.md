@@ -20,11 +20,13 @@ Cannelle est mon application personnelle de recettes de cuisine. Je suis la seul
   - Génération de recettes par IA : fonction Supabase `generate-recipe` (`generateRecipe`, `regenerateTitle`).
   - La clé dans le fichier est la clé publique `anon`, c'est normal. **Ne jamais ajouter de clé `service_role` ni aucun autre secret dans le code** : le dépôt est public.
   - Connexion par compte (Supabase Auth, e-mail et mot de passe). Tout appel à Supabase passe par `apiFetch`, jamais par `fetch` directement, sinon la session n'est pas envoyée.
+  - Mot de passe oublié : un code à usage unique envoyé par e-mail ouvre la session (`sendLoginCode`, `loginWithCode`). Le modèle d'e-mail « Magic link or OTP » de Supabase doit contenir `{{ .Token }}`. Garder `create_user: false`.
 - **Stockés dans le navigateur (localStorage)**, donc propres à chaque appareil :
   - `menu_v1` : le menu de la semaine ;
   - `courses_v1` : la liste de courses ;
   - `galleryCols` : le nombre de colonnes de la galerie.
   - `session_v1` : la connexion au compte.
+  - `login_code_v1` : l'adresse e-mail en attente d'un code de connexion (une heure au plus).
   - **Ne pas renommer ces clés**, sinon mes données existantes disparaissent.
 - Une recette contient : `name`, `emoji`, `category`, `prepTime`, `cookTime`, `portions`, `status` (`idee` / `ajuster` / `validee`, ce que l'appli appelle « l'atelier »), `ingredients` (liste de `{ qty, name }`), `steps`, `fav`, `photoUrl`. Toute modification de cette structure doit rester compatible avec les recettes déjà enregistrées.
 
