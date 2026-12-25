@@ -136,8 +136,6 @@
   .home-search-rotator.is-swapping { opacity: 0; transform: translateY(-8px); }
   .catalog-search-overlay { position: absolute; left: 36px; right: 34px; top: 50%; transform: translateY(-50%); pointer-events: none; }
   .catalog-title { font-family: var(--font-heading); font-weight: 800; font-size: 28px; line-height: 1.15; color: var(--text); }
-  .catalog-modes { display: flex; gap: 8px; margin-top: 12px; }
-  .catalog-modes .chip { flex: 1; height: 44px; font-size: 14px; font-weight: 600; text-align: center; }
   .filters { display: flex; gap: 8px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
   .filters::-webkit-scrollbar { display: none; }
   .chip { flex-shrink: 0; padding: 6px 14px; border-radius: 999px; border: 0.5px solid var(--border2); background: var(--surface); font-size: 13px; color: var(--text2); cursor: pointer; white-space: nowrap; font-family: var(--font); }
@@ -287,14 +285,14 @@
   .save-btn:disabled { background: var(--surface2); color: var(--text3); cursor: not-allowed; }
 
   /* TABS */
-  .tab-bar { position: absolute; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 0.5px solid var(--border); display: none; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 10; } /* masquée : l'app est centrée sur les recettes */
+  .tab-bar { position: absolute; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 0.5px solid var(--border); display: flex; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 10; }
   .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
   .tab-icon-wrap { width: 40px; height: 28px; display: flex; align-items: center; justify-content: center; }
   .tab-icon-wrap i { font-size: 22px; color: var(--text3); }
   .tab.active .tab-icon-wrap i { color: var(--accent); }
   .tab-label { font-size: 10px; color: var(--text3); }
   .tab.active .tab-label { color: var(--accent); font-weight: 600; }
-  .fab-add-btn { position: absolute; right: 20px; bottom: calc(24px + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: 50%; background: var(--accent-dark); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 15; }
+  .fab-add-btn { position: absolute; right: 20px; bottom: calc(78px + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: 50%; background: var(--accent-dark); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 15; }
   .fab-add-btn:hover { background: var(--primary-darker); }
   .fab-add-btn i { color: var(--text-on-primary); font-size: 26px; }
   .fab-add-btn:active { transform: scale(0.94); }
@@ -412,10 +410,6 @@
           <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" style="display:none" aria-label="Effacer la recherche">&times;</button>
         </div>
         <button class="filter-btn" id="filter-toggle-btn" onclick="openFiltersSheet()" title="Filtres"><i class="ti ti-adjustments-horizontal"></i><span class="filter-badge-dot" id="filter-badge-dot"></span></button>
-      </div>
-      <div class="catalog-modes">
-        <button class="chip" id="catalog-mode-livre" onclick="switchTab('home')">Livre</button>
-        <button class="chip" id="catalog-mode-atelier" onclick="switchTab('atelier')">Atelier</button>
       </div>
     </div>
     <div id="sync-bar" class="sync-bar" style="display:none"></div>
@@ -650,11 +644,8 @@
   <button id="fab-add-btn" class="fab-add-btn" onclick="openAddChoiceSheet()" style="display:none" aria-label="Ajouter une recette"><i class="ti ti-plus"></i></button>
 
   <div class="tab-bar" id="tab-bar">
-    <div class="tab active" id="tab-saisons" onclick="switchTab('saisons')"><span class="tab-icon-wrap"><i class="ti ti-home"></i></span><span class="tab-label">Accueil</span></div>
-    <div class="tab" id="tab-home" onclick="switchTab('home')"><span class="tab-icon-wrap"><i class="ti ti-book"></i></span><span class="tab-label">Recettes</span></div>
+    <div class="tab active" id="tab-home" onclick="switchTab('home')"><span class="tab-icon-wrap"><i class="ti ti-book"></i></span><span class="tab-label">Livre</span></div>
     <div class="tab" id="tab-atelier" onclick="switchTab('atelier')"><span class="tab-icon-wrap"><i class="ti ti-flask"></i></span><span class="tab-label">Atelier</span></div>
-    <div class="tab" id="tab-menu" onclick="switchTab('menu')"><span class="tab-icon-wrap"><i class="ti ti-calendar-week"></i></span><span class="tab-label">Menu</span></div>
-    <div class="tab" id="tab-courses" onclick="switchTab('courses')"><span class="tab-icon-wrap"><i class="ti ti-shopping-cart"></i></span><span class="tab-label">Courses</span></div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -1269,9 +1260,6 @@ function renderGallery() {
   });
 
   let list = baseList;
-  const validatedCount = recipes.filter(r => r.status === '✅ Validée').length;
-  document.getElementById('catalog-mode-livre').textContent = `Livre · ${validatedCount}`;
-  document.getElementById('catalog-mode-atelier').textContent = `Atelier · ${recipes.length - validatedCount}`;
   if (!q && catalogMode === 'atelier') {
     // Les recettes à ajuster d'abord, puis les idées
     list = [...baseList.filter(r => r.status === '🔧 À ajuster'), ...baseList.filter(r => r.status !== '🔧 À ajuster')];
@@ -2344,7 +2332,7 @@ function shiftSaisonMonth(delta) { saisonMonth = (saisonMonth + delta + 12) % 12
 function setSaisonTab(t) { saisonTab = t; renderSaisonDetail(); }
 
 // TABS
-// L'app s'ouvre sur les recettes. Accueil (saisons), Menu et Courses sont masqués mais gardés, avec leurs données.
+// Deux onglets : Livre (home) et Atelier. Accueil (saisons), Menu et Courses sont masqués mais gardés, avec leurs données.
 function switchTab(tab) {
   activeTab = tab;
   const isCatalog = tab === 'home' || tab === 'atelier';
@@ -2353,8 +2341,6 @@ function switchTab(tab) {
     catalogMode = tab === 'atelier' ? 'atelier' : 'livre';
     // Le filtre par statut n'existe que dans l'Atelier
     if (catalogMode === 'livre') { draftStatuses = []; activeStatuses = []; updateFilterBtnState(); }
-    document.getElementById('catalog-mode-livre').classList.toggle('active', catalogMode === 'livre');
-    document.getElementById('catalog-mode-atelier').classList.toggle('active', catalogMode === 'atelier');
   }
   document.getElementById('catalog-back-btn').style.display = 'none';
   if (document.getElementById('catalog-envie-header').style.display === 'flex') {

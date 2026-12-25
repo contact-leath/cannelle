@@ -98,7 +98,7 @@ Pas régulier mais **non strictement 4px** — le système emploie 2, 4, 8, 10, 
 
 Marge latérale d'écran 16px ; padding de carte 20px ; padding de sheet 16px ; gap 12px dans les grilles de recettes (2 colonnes sur mobile), 8px entre chips. Hauteur de contrôle 48px, FAB 56px, cible tactile minimale 44px.
 
-**Navigation actuelle de l'app** : pas de tab bar. L'écran des recettes porte en haut deux chips de 44px à largeur égale, **Livre · n** et **Atelier · n** ; le FAB descend à 24px du bas. La tab bar décrite ci-dessous reste la référence si elle revient.
+**Navigation actuelle de l'app** : la tab bar ne porte que deux onglets, **Livre** (`book`, recettes validées) et **Atelier** (`flask`, idées et recettes à ajuster). Les cinq onglets décrits ci-dessous restent la référence si les autres écrans reviennent.
 
 **Actions d'une recette** : sous la photo, trois boutons à largeur égale (Modifier, Imprimer, Partager), hauteur 60px, rayon 12px, fond `--surface`, hairline `--border`, icône 20px au-dessus d'un libellé 13px semi-bold en `--primary-dark`. L'action principale (« Valider la recette ») reste un bouton primary en bas d'écran.
 
