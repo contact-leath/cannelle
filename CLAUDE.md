@@ -10,8 +10,8 @@ Cannelle est mon application personnelle de recettes de cuisine. Je suis la seul
 ## Organisation du fichier
 - **CSS** : dans la balise `<style>` en haut du fichier. Les couleurs, rayons et polices sont des variables CSS dans `:root` (`--accent`, `--secondary`, `--radius`, `--font`…). L'app n'a **pas de mode sombre** (retiré volontairement) : ne pas en rajouter.
 - **HTML** : une vue par section, repérée par un commentaire (`<!-- MAIN VIEW -->`, `<!-- DETAIL VIEW -->`, `<!-- ADD/EDIT VIEW -->`, `<!-- SAISONS VIEW (ACCUEIL) -->`, `<!-- MENU VIEW -->`…), plus des modales et des « bottom sheets » (filtres, choix d'ajout, choix du jour).
-- **Navigation** : l'app s'ouvre sur les recettes, avec deux boutons en haut, **Livre** (`home`, recettes validées) et **Atelier** (`atelier`, idées et recettes à ajuster). La roue dentée ouvre les Paramètres. Tout passe par `switchTab()`.
-- **Masqués mais gardés dans le code, avec leurs données** : la barre d'onglets, l'Accueil (saisons), le Menu et les Courses. Ne pas les supprimer ni les réafficher sans me demander.
+- **Navigation** : l'app s'ouvre sur les recettes, avec une barre de deux onglets en bas, **Livre** (`home`, recettes validées) et **Atelier** (`atelier`, idées et recettes à ajuster). La roue dentée ouvre les Paramètres. Tout passe par `switchTab()`.
+- **Masqués mais gardés dans le code, avec leurs données** : l'Accueil (saisons), le Menu et les Courses. Ne pas les supprimer ni les réafficher sans me demander.
 - **Fiche recette** : Modifier, Imprimer (`printRecipe`, remplit `#print-sheet`), Partager (`shareRecipe`, envoie du texte, sans accès à la base) et Valider (`validateRecipe`, passe le statut à « Validée »).
 - **JavaScript** : dans la balise `<script>` à la fin du fichier, en fonctions globales appelées par des `onclick`. Icônes : Tabler Icons (classes `ti ti-...`). Polices : Quicksand (texte) et Sora (titres).
 
