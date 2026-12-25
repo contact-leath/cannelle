@@ -356,7 +356,7 @@
           <input type="password" id="login-password" autocomplete="current-password" required>
         </label>
         <div class="login-error" id="login-error" role="alert"></div>
-        <button type="submit" class="save-btn" id="login-btn">Ouvrir mon livre de recettes</button>
+        <button type="submit" class="save-btn" id="login-btn">Me connecter</button>
         <button type="button" class="login-link" id="login-forgot" onclick="sendLoginCode()">Mot de passe oublié</button>
       </form>
       <form class="login-form hidden" id="login-code-form" onsubmit="loginWithCode(event)">
@@ -364,7 +364,7 @@
           <input type="text" class="login-code-input" id="login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
         </label>
         <div class="login-error" id="login-code-error" role="alert"></div>
-        <button type="submit" class="save-btn" id="login-code-btn">Ouvrir mon livre de recettes</button>
+        <button type="submit" class="save-btn" id="login-code-btn">Me connecter</button>
         <button type="button" class="login-link" id="login-resend" onclick="sendLoginCode()">Renvoyer un code</button>
         <button type="button" class="login-link" onclick="closeLoginCode()">Utiliser mon mot de passe</button>
       </form>
